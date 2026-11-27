@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "description": "Matching rules, tolerances and GSTR-2B JSON field names for gst-recon.",
+    "last_verified": "2026-11-27",
+    "sources": {
+      "gstr2b_json": "GSTR-2B JSON downloaded from GST portal (Returns Dashboard > GSTR-2B > Download JSON); GSTN GSTR-2B schema/FAQ",
+      "itc_condition": "CGST Act Sec 16(2)(aa) - ITC only if the invoice is furnished by the supplier and communicated in GSTR-2B (Rule 36(4))"
+    }
+  },
+  "gstr2b_version_tested": "1.0",
+  "amendment_itc_mode": "differential",
+  "_amendment_itc_mode_note": "differential (default): amended B2BA/CDNRA documents count only amended minus original value (original assumed claimed in an earlier period); if the 2B entry has no original values ('original_items' key), the full amended value is counted with a warning. full: amended documents count their full value.",
+  "tolerance": {"amount": 1.0, "date_days": 0},
+  "fuzzy_threshold": 0.85,
+  "strip_fy_suffix": true,
+  "invoice_prefixes": ["INVOICE", "INV", "BILL", "TAX", "TI", "GST", "SI", "NO", "NUMBER"],
+  "gstr2b_fields": {
+    "root": ["data", "docdata"],
+    "_sections_note": "layout 'supplier' = list of suppliers each holding a list of documents; 'flat' = list of documents (IMPG). items=false means amounts sit directly on the document. VERIFY all keys against a real 2B download.",
+    "sections": {
+      "b2b": {"label": "B2B invoices", "list": "inv", "doc_type": "INV", "number": ["inum"], "date": "dt"},
+      "b2ba": {"label": "B2B invoices (amended)", "list": "inv", "doc_type": "INV", "number": ["inum"], "date": "dt",
+               "original_number": "oinum", "original_date": "oidt", "original_items": "oitms"},
+      "cdnr": {"label": "Credit/debit notes", "list": "nt", "doc_type": "NOTE", "number": ["ntnum"], "date": "dt"},
+      "cdnra": {"label": "Credit/debit notes (amended)", "list": "nt", "doc_type": "NOTE", "number": ["ntnum"], "date": "dt",
+                "original_number": "ontnum", "original_date": "ontdt", "original_items": "oitms"},
+      "isd": {"label": "ISD credits", "list": "doclist", "doc_type": "ISD", "number": ["docnum"], "date": "docdt",
+              "items": false, "doc_type_field": "doctyp", "credit_values": ["ISDCN"], "credit_doc_type": "ISDC",
+              "itc_field": "itcelg", "extra_fields": ["oinvnum", "oinvdt"]},
+      "impg": {"label": "Import of goods (bills of entry)", "layout": "flat", "doc_type": "IMPG", "number": ["benum"],
+               "date": "bedt", "items": false, "default_name": "Customs (import of goods)",
+               "extra_fields": ["portcode", "refdt", "isamd"]}
+    },
+    "supplier_gstin": "ctin",
+    "supplier_name": "trdnm",
+    "invoice_date": "dt",
+    "invoice_value": "val",
+    "note_type": "typ",
+    "itc_available": "itcavl",
+    "reverse_charge": "rev",
+    "items": "items",
+    "taxable": "txval",
+    "igst": "igst",
+    "cgst": "cgst",
+    "sgst": "sgst",
+    "cess": "cess"
+  },
+  "books_columns": {
+    "supplier_gstin": ["Supplier GSTIN", "GSTIN", "Party GSTIN", "GSTIN/UIN"],
+    "supplier_name": ["Supplier Name", "Party Name", "Name", "Supplier"],
+    "invoice_no": ["Invoice No", "Bill No", "Supplier Invoice No", "Invoice Number", "Ref No"],
+    "invoice_date": ["Invoice Date", "Bill Date", "Date"],
+    "doc_type": ["Document Type", "Doc Type", "Type"],
+    "taxable": ["Taxable Value", "Taxable Amount", "Assessable Value"],
+    "igst": ["IGST", "IGST Amount", "Integrated Tax"],
+    "cgst": ["CGST", "CGST Amount", "Central Tax"],
+    "sgst": ["SGST", "SGST Amount", "SGST/UTGST", "State Tax"],
+    "cess": ["Cess", "Cess Amount"],
+    "invoice_value": ["Invoice Value", "Total", "Bill Amount"]
+  }
+}

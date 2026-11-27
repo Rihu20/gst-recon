@@ -1,0 +1,19 @@
+Subject: GSTR-1 / GSTR-2B mismatch for {period} - {company}
+
+Dear {supplier_name} team,
+
+While reconciling our purchase records with GSTR-2B for {period}, we found the
+following invoice(s) from you (GSTIN {supplier_gstin}) that are either missing
+from GSTR-2B or do not match our books:
+
+{invoice_lines}
+
+Total GST involved: Rs {total_tax}
+
+Under Section 16(2)(aa) of the CGST Act we can claim input tax credit only for
+invoices reported by you in GSTR-1 / IFF. Please upload or correct these
+invoices in your next GSTR-1 (or IFF) and confirm once done. If any of these
+were already reported, please share the filing details.
+
+Thank you,
+{company}
